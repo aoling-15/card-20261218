@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="UMBRA: every card has a sun face and a moon face — the eclipse flips your whole hand each turn. 288 cards, 576 faces, 4 keepers, 60 foes, 12 apex bosses, 96 relics, 36 tonics, 48 encounters, 8 eclipse phases.">
+<title>UMBRA: every card has a sun face and a moon face — the eclipse flips your whole hand each turn. 288 cards, 576 faces, 4 keepers, 60 foes, 12 bosses, 96 relics, 48 encounters.</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="sky" width="1280" height="900" aria-hidden="true"></canvas>
+<header id="countsStrip" aria-label="Game counts"></header>
+<div id="muteNote" aria-live="polite">🔊 sound on (M)</div>
+<main id="app" aria-label="UMBRA game"></main>
+<footer class="game-footer">
+  UMBRA — every card has a sun face and a moon face; the eclipse flips your whole hand each turn.
+  Keys: 1–9 play · F flip token · E end turn · M mute · C atlas.
+</footer>
+<!-- Registry, wheel, suits, effects: the rules of the eclipse -->
+<script src="src/00-umbra-hook-and-registry.js"></script>
+<script src="src/01-seeded-rng-and-shuffle.js"></script>
+<script src="src/02-eight-steps-of-the-eclipse-wheel.js"></script>
+<script src="src/03-suit-of-the-sun-rider.js"></script>
+<script src="src/04-suit-of-the-moon-rider.js"></script>
+<script src="src/05-suit-of-the-star-rider.js"></script>
+<script src="src/06-suit-of-the-comet-rider.js"></script>
+<script src="src/07-effect-damage-and-rally.js"></script>
+<script src="src/08-effect-block-and-thorns.js"></script>
+<script src="src/09-effect-draw-and-energy.js"></script>
+<script src="src/10-effect-heal-and-drain.js"></script>
+<script src="src/11-effect-burn-and-chill.js"></script>
+<script src="src/12-effect-strength-and-vulnerable.js"></script>
+<!-- 24 dual-faced archetypes, forged into 288 cards / 576 faces -->
+<script src="src/13-archetypes-lunge-edge-bulwark.js"></script>
+<script src="src/14-archetypes-ember-frost-thorn.js"></script>
+<script src="src/15-archetypes-drain-mend-surge.js"></script>
+<script src="src/16-archetypes-rally-hex-mirror.js"></script>
+<script src="src/17-archetypes-comet-star-gravity.js"></script>
+<script src="src/18-archetypes-oath-pact-rite.js"></script>
+<script src="src/19-archetypes-zenith-abyss-aurora.js"></script>
+<script src="src/20-archetypes-corona-totality-firstlight.js"></script>
+<script src="src/21-forge-288-cards-576-faces.js"></script>
+<!-- 4 keepers -->
+<script src="src/22-keeper-dawn-warden.js"></script>
+<script src="src/23-keeper-tide-oracle.js"></script>
+<script src="src/24-keeper-ember-duelist.js"></script>
+<script src="src/25-keeper-thorn-alchemist.js"></script>
+<!-- 12 species x 5 courts = 60 foes + 12 apex bosses -->
+<script src="src/26-species-gloom-moth-and-ash-imp.js"></script>
+<script src="src/27-species-tide-serpent-and-stone-warden.js"></script>
+<script src="src/28-species-star-wraith-and-comet-hound.js"></script>
+<script src="src/29-species-thorn-dryad-and-frost-revenant.js"></script>
+<script src="src/30-species-sun-tyrant-and-moon-hag.js"></script>
+<script src="src/31-species-void-leviathan-and-eclipse-herald.js"></script>
+<script src="src/32-court-of-embers.js"></script>
+<script src="src/33-court-of-tides.js"></script>
+<script src="src/34-court-of-thorns.js"></script>
+<script src="src/35-court-of-stars.js"></script>
+<script src="src/36-court-of-the-umbra.js"></script>
+<script src="src/37-forge-60-foes-12-apex-bosses.js"></script>
+<!-- 6 regions x 8 floors = 48 encounters -->
+<script src="src/38-region-ember-steppe.js"></script>
+<script src="src/39-region-drowned-observatory.js"></script>
+<script src="src/40-region-thorn-cathedral.js"></script>
+<script src="src/41-region-starfall-bazaar.js"></script>
+<script src="src/42-region-zenith-spire.js"></script>
+<script src="src/43-region-umbral-deep.js"></script>
+<!-- 24 relic cores x 4 attunements = 96 relics; 12 tonic kinds x 3 = 36 -->
+<script src="src/44-relic-cores-dawn-and-dusk.js"></script>
+<script src="src/45-relic-cores-eclipse-and-flip.js"></script>
+<script src="src/46-relic-cores-sun-and-moon-cards.js"></script>
+<script src="src/47-relic-cores-kill-and-survival.js"></script>
+<script src="src/48-relic-cores-star-and-comet.js"></script>
+<script src="src/49-relic-cores-ledger-and-crown.js"></script>
+<script src="src/50-forge-96-relics-four-attunements.js"></script>
+<script src="src/51-tonics-fire-and-frost.js"></script>
+<script src="src/52-tonics-body-and-breath.js"></script>
+<script src="src/53-tonics-mind-and-moon.js"></script>
+<script src="src/54-forge-36-tonics-three-strengths.js"></script>
+<!-- 10 forecast intents, 4 modes, measured counts -->
+<script src="src/55-intents-attack-heavy-charge-block.js"></script>
+<script src="src/56-intents-buff-debuff-burn-steal.js"></script>
+<script src="src/57-intents-heal-and-summon.js"></script>
+<script src="src/58-four-modes-campaign-daily-endless-atlas.js"></script>
+<script src="src/59-counts-measured-from-registry.js"></script>
+<!-- Painted sky, portraits, synth audio (no drone) -->
+<script src="src/60-synth-audio-plucks-no-drone.js"></script>
+<script src="src/61-paint-eclipse-sky-and-table.js"></script>
+<script src="src/62-paint-foe-portraits-from-genes.js"></script>
+<script src="src/63-paint-keeper-portraits.js"></script>
+<!-- Engine: run, battle, flip, intents, plan preview, rewards -->
+<script src="src/64-run-and-map-generation.js"></script>
+<script src="src/65-battle-setup-and-turn-flow.js"></script>
+<script src="src/66-game-api-damage-block-status.js"></script>
+<script src="src/67-play-card-flip-token-relics.js"></script>
+<script src="src/68-enemy-turn-and-intent-resolution.js"></script>
+<script src="src/69-plan-preview-advisor.js"></script>
+<script src="src/70-rewards-shop-rest-treasure.js"></script>
+<!-- Screens: cover, map, battle table, reward, atlas, endings -->
+<script src="src/71-dom-helpers-and-autoscroll.js"></script>
+<script src="src/72-dual-faced-card-renderer.js"></script>
+<script src="src/73-cover-keepers-and-modes.js"></script>
+<script src="src/74-region-map-and-node-choice.js"></script>
+<script src="src/75-battle-screen-eclipse-table.js"></script>
+<script src="src/76-reward-rest-and-shop-screens.js"></script>
+<script src="src/77-eclipse-atlas-codex.js"></script>
+<script src="src/78-win-and-loss-screens.js"></script>
+<script src="src/79-shot-director-staged-scenes.js"></script>
+<script src="src/80-boot-keyboard-and-render-loop.js"></script>
+</body>
+</html>
